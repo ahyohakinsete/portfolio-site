@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { HeaderProvider } from "../components/HeaderContext";
 import SiteHeader from "../components/SiteHeader";
+import { Amplitude } from "./amplitude";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,9 +47,10 @@ export default function RootLayout({
         style={{ backgroundColor: "#fff" }}
       >
         <HeaderProvider>
-          <SiteHeader />
-          {children}
-        </HeaderProvider>
+  <Amplitude />
+  <SiteHeader />
+  {children}
+</HeaderProvider>
       </body>
     </html>
   );

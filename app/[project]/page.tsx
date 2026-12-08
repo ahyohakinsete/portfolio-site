@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useHeader } from '../../components/HeaderContext';
+import { track } from '@amplitude/unified';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
@@ -98,6 +99,11 @@ export default function ProjectPage() {
     const total = window.allSlidesData?.totalSlides ?? slides.length;
     setHeaderProject(project.title, `${start + currentSlideIndex + 1} of ${total}`);
   }, [project, slides, currentSlideIndex]);
+
+  useEffect(() => {
+  if (!project) return;
+  track('Project Viewed', { project_name: project.title });
+}, [project?.id]);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768);

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useHeader } from '../../components/HeaderContext';
+import { track } from '@amplitude/unified';
 import { getAllData, flattenThumbnails } from '../../lib/slidesCache';
 
 export default function Thumbnails() {
@@ -17,6 +18,10 @@ export default function Thumbnails() {
       .then(cache => setAllSlides(flattenThumbnails(cache)))
       .catch(error => console.error('Error loading slides:', error));
   }, []);
+
+  useEffect(() => {
+  track('Thumbnails Viewed');
+}, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

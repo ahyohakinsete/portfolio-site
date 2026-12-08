@@ -2,6 +2,22 @@
 
 import { useEffect, useState } from 'react';
 import { useHeader } from '../../components/HeaderContext';
+import { track } from '@amplitude/unified';
+
+const BESTIES = [
+  { name: 'Andreas Bjørseth', url: 'https://www.andreasbjorseth.com/' },
+  { name: 'Dev Dhunsi', url: 'https://devdhunsi.com/' },
+  { name: 'Duy Nguyen', url: 'https://www.vitaboy.net/' },
+  { name: 'Elise Tobiasson', url: 'https://www.elisetobiasson.com/' },
+  { name: 'Helen Korpak', url: 'https://helenkorpak.com/' },
+  { name: 'Io Sivertsen', url: 'https://iosivertsen.com/' },
+  { name: 'Jelsen Lee Innocent', url: 'https://jelsenjelsenjelsen.com/' },
+  { name: 'Jessie Jones', url: 'https://www.jessie.no/' },
+  { name: 'Malin Longva', url: 'https://www.malinlongva.com/' },
+  { name: 'Mario de la Ossa', url: 'https://mariodelaossa.com/' },
+  { name: 'Dan Mariner', url: 'https://www.danmariner.com/' },
+  { name: 'Tonje Thilesen', url: 'https://www.tonjethilesen.com/' },
+];
 
 export default function Information() {
   const { navigate } = useHeader();
@@ -13,6 +29,10 @@ export default function Information() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  useEffect(() => {
+  track('Information Viewed');
+}, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -138,7 +158,7 @@ export default function Information() {
               {isMobile && (
                 <div style={{ marginTop: '4rem', marginBottom: '6rem' }}>
                   <div style={{ marginBottom: '0.8rem' }}>
-                    <a href="mailto:aakinsete@gmail.com" style={{ color: '#fff', textDecoration: 'none' }}>
+                    <a href="mailto:aakinsete@gmail.com" onClick={() => track('Email Clicked')} style={{ color: '#fff', textDecoration: 'none' }}>
                       aakinsete@gmail.com
                     </a>
                   </div>
@@ -146,113 +166,68 @@ export default function Information() {
                     +47 94870313
                   </div>
                   <div>
-                    <a
-                      href="https://instagram.com/ayoakinsete"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ color: '#999', textDecoration: 'none' }}
-                    >
-                      Instagram ↗
-                    </a>
+                   <a
+  href="https://instagram.com/ayoakinsete"
+  target="_blank"
+  rel="noopener noreferrer"
+  onClick={() => track('Instagram Clicked')}
+  style={{ color: '#999', textDecoration: 'none' }}
+>
+  Instagram ↗
+</a>
                   </div>
                 </div>
               )}
 
               {/* Besties Section */}
-              <div style={{ marginTop: '8rem' }}>
-                <h3 style={{
-                  fontSize: '1.4rem',
-                  fontWeight: 'normal',
-                  marginBottom: '1.5rem',
-                  color: '#fff'
-                }}>
-                  Besties
-                </h3>
+<div style={{ marginTop: '8rem' }}>
+  <h3 style={{
+    fontSize: '1.4rem',
+    fontWeight: 'normal',
+    marginBottom: '1.5rem',
+    color: '#fff'
+  }}>
+    Besties
+  </h3>
 
-                <div style={{ lineHeight: '1.6', color: '#fff' }}>
-                  <div>
-                    <a href="https://www.andreasbjorseth.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Andreas Bjørseth
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://devdhunsi.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Dev Dhunsi
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://www.vitaboy.net/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Duy Nguyen
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://www.elisetobiasson.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Elise Tobiasson
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://helenkorpak.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Helen Korpak
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://iosivertsen.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Io Sivertsen
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://jelsenjelsenjelsen.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Jelsen Lee Innocent
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://www.jessie.no/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Jessie Jones
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://www.malinlongva.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Malin Longva
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://mariodelaossa.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Mario de la Ossa
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://www.danmariner.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Dan Mariner
-                    </a>
-                  </div>
-                  <div>
-                    <a href="https://www.tonjethilesen.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#fff', textDecoration: 'none' }}>
-                      Tonje Thilesen
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+  <div style={{ lineHeight: '1.6', color: '#fff' }}>
+    {BESTIES.map((bestie) => (
+      <div key={bestie.name}>
+        <a
+          href={bestie.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('Besties Link Clicked', { besty_name: bestie.name })}
+          style={{ color: '#fff', textDecoration: 'none' }}
+        >
+          {bestie.name}
+        </a>
+      </div>
+    ))}
+  </div>
+</div>
+ </div>
 
             {/* Right Column - Contact */}
             <div className="contact-column">
               <div style={{ marginBottom: '0.8rem' }}>
-                <a href="mailto:aakinsete@gmail.com" style={{ color: '#fff', textDecoration: 'none' }}>
-                  aakinsete@gmail.com
-                </a>
+                <a href="mailto:aakinsete@gmail.com" onClick={() => track('Email Clicked')} style={{ color: '#fff', textDecoration: 'none' }}>
+  aakinsete@gmail.com
+</a>
               </div>
               <div style={{ marginBottom: '3rem', color: '#fff' }}>
                 +47 94870313
               </div>
               <div>
                 <a
-                  href="https://instagram.com/ayoakinsete"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: '#999', textDecoration: 'none' }}
-                >
-                  Instagram ↗
-                </a>
+  href="https://instagram.com/ayoakinsete"
+  target="_blank"
+  rel="noopener noreferrer"
+  onClick={() => track('Instagram Clicked')}
+  style={{ color: '#999', textDecoration: 'none' }}
+>
+  Instagram ↗
+</a>
               </div>
             </div>
           </div>

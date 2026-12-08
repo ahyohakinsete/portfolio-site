@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useHeader } from '../components/HeaderContext';
+import { track } from '@amplitude/unified';
 import { getAllData } from '../lib/slidesCache';
 
 const slugOf = (title: string) =>
@@ -24,6 +25,7 @@ export default function Home() {
     window.addEventListener('resize', checkMobile);
 
     loadProjects();
+    track('Index Page Viewed');
     setFadeIn(true);
 
     return () => window.removeEventListener('resize', checkMobile);
