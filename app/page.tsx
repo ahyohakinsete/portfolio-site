@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useHeader } from '../components/HeaderContext';
+import { getAllData } from '../lib/slidesCache';
 
 const slugOf = (title: string) =>
   title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -58,20 +59,19 @@ export default function Home() {
   }, [navigate]);
 
   const loadProjects = async () => {
-    try {
-      const response = await fetch(`${API_URL}/all-data`);
-      const data = await response.json();
+  try {
+    const cached = (window as any).globalSlidesCache ?? (await getAllData());
 
-      const projectsWithPreviews = data.projects.map((project: any) => ({
-        ...project,
-        previewSlide: project.slides[0] || null
-      }));
+    const projectsWithPreviews = cached.projects.map((project: any) => ({
+      ...project,
+      previewSlide: project.slides[0] || null
+    }));
 
-      setProjects(projectsWithPreviews);
-    } catch (error) {
-      console.error('Error loading projects:', error);
-    }
-  };
+    setProjects(projectsWithPreviews);
+  } catch (error) {
+    console.error('Error loading projects:', error);
+  }
+};
 
   const handleProjectHover = (project: any) => {
     setHoveredProject(project);
@@ -192,14 +192,14 @@ export default function Home() {
         zIndex: -1
       }} />
 
-      <div style={{
+                 <div style={{
         backgroundColor: '#fff',
-        minHeight: '100vh'
+        minHeight: '100vh',
+        opacity: projects.length > 0 ? 1 : 0,
+        transition: 'opacity 0.8s ease-in-out'
       }}>
         {/* Index - Project Titles */}
-        <div className="titles-container" style={{
-          opacity: fadeIn ? 1 : 0,
-          transition: 'opacity 1.5s ease',
+                <div className="titles-container" style={{
           position: 'relative',
           zIndex: 100
         }}>
