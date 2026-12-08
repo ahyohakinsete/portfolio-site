@@ -76,23 +76,24 @@ export default function Home() {
 };
 
   const handleProjectHover = (project: any) => {
-    setHoveredProject(project);
+  setHoveredProject(project);
+  setPreviewSlide(project.previewSlide);
+  requestAnimationFrame(() => setPreviewFadeIn(true));
+};
 
-    if (previewSlide) {
-      setPreviewFadeIn(false);
-      setTimeout(() => {
-        setPreviewSlide(project.previewSlide);
-        setTimeout(() => setPreviewFadeIn(true), 10);
-      }, 1500);
-    } else {
-      setPreviewSlide(project.previewSlide);
-      setTimeout(() => setPreviewFadeIn(true), 10);
-    }
-  };
-
-  const handleProjectClick = (project: any) => {
-    navigate(`/${slugOf(project.title)}/1`);
-  };
+  const handleProjectClick = async (project: any) => {
+  const firstSlide = project.slides[0];
+  if (firstSlide) {
+    await Promise.all(
+      firstSlide.images.map((img: any) => {
+        const image = new Image();
+        image.src = img.url;
+        return image.decode().catch(() => {});
+      })
+    );
+  }
+  navigate(`/${slugOf(project.title)}/1`, true);
+};
 
   return (
     <>

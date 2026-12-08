@@ -9,7 +9,7 @@ type HeaderCtx = {
   setProject: (title: string | null, counter: string | null) => void;
   leaving: boolean;
   coverColor: string;
-  navigate: (href: string) => void;
+  navigate: (href: string, instant?: boolean) => void;
 };
 
 const Ctx = createContext<HeaderCtx | null>(null);
@@ -33,14 +33,16 @@ export function HeaderProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(t);
   }, [pathname]);
 
-  const navigate = useCallback((href: string) => {
-    if (href === pathname) return;
-    // Keep the cover in the colour of the page being left
-    setCoverColor(colorFor(pathname));
-    setLeaving(true);
-    window.setTimeout(() => router.push(href), 1500);
-  }, [pathname, router]);
-
+  const navigate = (href: string, instant = false) => {
+  if (href === pathname) return;
+  if (instant) {
+    router.push(href);
+    return;
+  }
+  setCoverColor(colorFor(pathname));
+  setLeaving(true);
+  window.setTimeout(() => router.push(href), 1500);
+};
   const setProject = useCallback((title: string | null, c: string | null) => {
     setProjectTitle(title);
     setCounter(c);
